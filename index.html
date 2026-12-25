@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMate | Income &amp; Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>MoneyMate</h1>
+                    <p>Manage your money, manage your future.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="header-badge">Personal Finance</span>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                    🌙 Dark
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard Summary -->
+        <section class="summary" aria-label="Financial Summary">
+            <div class="summary-card balance-card">
+                <div class="card-header">
+                    <h3>Total Balance</h3>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+
+            <div class="summary-card income-card">
+                <div class="card-header">
+                    <h3>Total Income</h3>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                            <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="income">₹0.00</h2>
+            </div>
+
+            <div class="summary-card expense-card">
+                <div class="card-header">
+                    <h3>Total Expenses</h3>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                            <polyline points="17 18 23 18 23 12" />
+                        </svg>
+                    </span>
+                </div>
+                <h2 id="expense">₹0.00</h2>
+            </div>
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="transaction-form">
+            <div class="section-header">
+                <h2>Add New Transaction</h2>
+                <p class="section-subtitle">Record your income or expense details below.</p>
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-group form-group-full">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g. Monthly Salary" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="add-btn">
+                        Add Transaction
+                    </button>
+                    <button type="button" id="cancelEditBtn" class="cancel-btn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="errorMessage" class="error-message" role="alert"></p>
+
+            </form>
+        </section>
+
+        <!-- Category-wise Expense Chart -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>Expense Breakdown by Category</h2>
+                <p class="section-subtitle">Visual summary of your spending across categories.</p>
+            </div>
+
+            <div id="expenseChart" class="expense-chart">
+                <p class="empty-message">
+                    No expenses yet. Add an expense to see your category breakdown!
+                </p>
+            </div>
+        </section>
+
+        <!-- Transaction History -->
+        <section class="transaction-section">
+            <div class="section-header-row">
+                <div class="section-header">
+                    <h2>Transaction History</h2>
+                    <p class="section-subtitle">Review your recent income and expense entries.</p>
+                </div>
+                <button type="button" id="exportCsvBtn" class="export-btn">
+                    Export CSV
+                </button>
+            </div>
+
+            <p id="exportMessage" class="export-message" role="status"></p>
+
+            <div class="transaction-filters">
+                <div class="filter-group">
+                    <label for="searchInput" class="sr-only">Search by description</label>
+                    <input type="text" id="searchInput" placeholder="Search transactions by description...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterType" class="sr-only">Filter by type</label>
+                    <select id="filterType">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterCategory" class="sr-only">Filter by category</label>
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="transactionList" class="transaction-list">
+                <p class="empty-message">
+                    No transactions yet. Add your first transaction!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 MoneyMate | Income &amp; Expense Tracker</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -4,6 +4,13 @@ MoneyMate is a clean, responsive personal finance dashboard built with **HTML, C
 
 ---
 
+## Links
+
+- **Live Demo:** [https://anjali4593.github.io/Income-Expense-Tracker/](https://anjali4593.github.io/Income-Expense-Tracker/)
+- **GitHub Repository:** [https://github.com/anjali4593/Income-Expense-Tracker](https://github.com/anjali4593/Income-Expense-Tracker)
+
+---
+
 ## Features
 
 - **Dashboard Summary Cards**: Real-time calculation of **Total Balance**, **Total Income**, and **Total Expenses**.
@@ -19,9 +26,19 @@ MoneyMate is a clean, responsive personal finance dashboard built with **HTML, C
 ## Technologies Used
 
 - **HTML5** — Semantic structure and accessible form controls
-- **CSS3** — CSS custom properties (variables), Grid/Flexbox layouts, responsive media queries, and dark/light theming
+- **CSS3** — CSS custom properties (variables), Grid/Flexbox layouts, responsive media queries, and light/dark theming
 - **Vanilla JavaScript (ES6+)** — DOM manipulation, event handling, filtering, and calculations
 - **Browser APIs** — `localStorage` for data persistence and `Blob` / `URL.createObjectURL` for CSV downloads
+
+---
+
+## Screenshots
+
+### Dark Mode Dashboard & Transaction Form
+![MoneyMate Dark Mode Dashboard](screenshots/dashboard-dark.jpg)
+
+### Light Mode Expense Chart & Transaction History
+![MoneyMate Expense Breakdown and Transaction History](screenshots/history-chart-light.png)
 
 ---
 
@@ -29,21 +46,26 @@ MoneyMate is a clean, responsive personal finance dashboard built with **HTML, C
 
 ```text
 Income-Expense-Tracker/
-├── index.html      # Main HTML layout and dashboard structure
-├── style.css       # Styling, responsive breakpoints, and light/dark themes
-├── script.js       # Application logic, filtering, chart, CSV export, and LocalStorage
-├── README.md       # Project documentation
-└── .gitignore      # Git ignore rules
+├── index.html          # Main HTML layout and dashboard structure
+├── style.css           # Styling, responsive breakpoints, and light/dark themes
+├── script.js           # Application logic, filtering, chart, CSV export, and LocalStorage
+├── screenshots/        # Application screenshots for documentation
+├── README.md           # Project documentation
+└── .gitignore          # Git ignore rules
 ```
 
 ---
 
-## How to Run Locally (Using Live Server)
+## How to Run Locally
 
-1. Clone or download this repository and open the `Income-Expense-Tracker` folder in **VS Code**.
-2. Install the **Live Server** extension (by Ritwick Dey) if you don't already have it.
-3. Right-click `index.html` in the VS Code Explorer and select **Open with Live Server** (or click **Go Live** in the bottom status bar).
-4. Your browser will open the app at `http://127.0.0.1:5500` (or a similar local port).
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/anjali4593/Income-Expense-Tracker.git
+   ```
+2. Open the `Income-Expense-Tracker` folder in **VS Code**.
+3. Install the **Live Server** extension (by Ritwick Dey) if you don't already have it.
+4. Right-click `index.html` in the VS Code Explorer and select **Open with Live Server** (or click **Go Live** in the bottom status bar).
+5. Your browser will open the app at `http://127.0.0.1:5500` (or a similar local port).
 
 ---
 
@@ -55,25 +77,6 @@ MoneyMate stores your data directly in your browser's `localStorage`, so your re
 - **`theme`**: Saved as `"light"` or `"dark"` when you click the header theme toggle, and applied automatically when the page reloads.
 
 > **Note:** Data stored in `localStorage` is specific to the browser and device you are using. Clearing browser site data will remove saved transactions.
-
----
-
-## Screenshots
-
-| Light Mode Dashboard | Dark Mode Dashboard |
-| :---: | :---: |
-| ![Light Mode Screenshot](https://via.placeholder.com/500x300?text=Light+Mode+Dashboard+Screenshot) | ![Dark Mode Screenshot](https://via.placeholder.com/500x300?text=Dark+Mode+Dashboard+Screenshot) |
-
-| Mobile View | Expense Breakdown Chart |
-| :---: | :---: |
-| ![Mobile View Screenshot](https://via.placeholder.com/500x300?text=Mobile+Responsive+Screenshot) | ![Expense Chart Screenshot](https://via.placeholder.com/500x300?text=Category+Expense+Chart+Screenshot) |
-
----
-
-## Links
-
-- **GitHub Repository**: `[Add your GitHub repository URL here]`
-- **Live Demo**: `[Add your deployed live demo URL here]`
 
 ---
 
